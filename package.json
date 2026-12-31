@@ -1,0 +1,58 @@
+{
+  "name": "n8n-nodes-crawldart",
+  "version": "0.1.0",
+  "description": "n8n node for Indian B2B supplier data: IndiaMART, TradeIndia and ExportersIndia, run on your own Apify account.",
+  "license": "MIT",
+  "homepage": "https://crawldart.dev",
+  "author": {
+    "name": "crawldart",
+    "email": "support@crawldart.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/crawldart/n8n-nodes-crawldart.git"
+  },
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "indiamart",
+    "tradeindia",
+    "exportersindia",
+    "apify",
+    "b2b",
+    "suppliers"
+  ],
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "test": "n8n-node build && node --test \"test/*.test.cjs\"",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist",
+    "!dist/tsconfig.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/CrawldartApifyApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/CrawldartIndiaSuppliers/CrawldartIndiaSuppliers.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.3",
+    "@types/node": "^26.6.12",
+    "n8n-workflow": "^3.7.2",
+    "typescript": "^5.9.2"
+  }
+}

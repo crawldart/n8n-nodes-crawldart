@@ -1,0 +1,37 @@
+# Publishes to npm from GitHub Actions with a provenance statement, which n8n
+# requires for verified community nodes. Runs when a version tag is pushed.
+#
+# npm sign-in: set the NPM_TOKEN secret for the first release. After the package
+# exists, add this repository and publish.yml as its trusted publisher on npmjs.com
+# and delete the secret.
+
+name: Publish
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  publish:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Release
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          fi
+          npm run release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
