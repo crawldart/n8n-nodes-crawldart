@@ -27,4 +27,4 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Release
-        run: npm run release
+        run: npm run release || { grep -hi oidc ~/.npm/_logs/*.log | cut -c1-400; exit 1; }
